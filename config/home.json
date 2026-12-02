@@ -5,7 +5,8 @@
     "width": 433,
     "height": 358,
     "source": "https://zenodo.org/records/15708568",
-    "note": "x and y are pixel positions on the floorplan image, read from it by hand (about 5 px accuracy)."
+    "note": "x and y are pixel positions on the floorplan image, read from it by hand (about 5 px accuracy).",
+    "areas_note": "Each room's areas are rectangles [x1, y1, x2, y2] in floorplan pixels, traced approximately by hand. They are used only to draw the rooms."
   },
   "rooms": {
     "kitchen": {
@@ -13,6 +14,14 @@
       "adjacent": [
         "dining",
         "hallway"
+      ],
+      "areas": [
+        [
+          17,
+          27,
+          187,
+          137
+        ]
       ]
     },
     "dining": {
@@ -21,6 +30,14 @@
         "kitchen",
         "living",
         "hallway"
+      ],
+      "areas": [
+        [
+          17,
+          137,
+          187,
+          192
+        ]
       ]
     },
     "living": {
@@ -29,6 +46,14 @@
         "dining",
         "hallway",
         "bedroom"
+      ],
+      "areas": [
+        [
+          17,
+          192,
+          208,
+          341
+        ]
       ]
     },
     "bedroom": {
@@ -36,6 +61,14 @@
       "adjacent": [
         "living",
         "ensuite"
+      ],
+      "areas": [
+        [
+          208,
+          210,
+          360,
+          341
+        ]
       ]
     },
     "ensuite": {
@@ -43,7 +76,15 @@
       "adjacent": [
         "bedroom"
       ],
-      "note": "Unlabelled on the floor plan and without a sensor inside. Inferred from the Bed_to_Toilet annotations: M004 at its doorway is the main sensor during those episodes, and the route to the other bathroom stays silent."
+      "note": "Unlabelled on the floor plan and without a sensor inside. Inferred from the Bed_to_Toilet annotations: M004 at its doorway is the main sensor during those episodes, and the route to the other bathroom stays silent.",
+      "areas": [
+        [
+          360,
+          210,
+          419,
+          341
+        ]
+      ]
     },
     "hallway": {
       "name": "Hallway",
@@ -53,18 +94,48 @@
         "living",
         "office",
         "bathroom"
+      ],
+      "areas": [
+        [
+          187,
+          137,
+          322,
+          210
+        ],
+        [
+          255,
+          27,
+          322,
+          137
+        ]
       ]
     },
     "office": {
       "name": "Office",
       "adjacent": [
         "hallway"
+      ],
+      "areas": [
+        [
+          322,
+          27,
+          419,
+          118
+        ]
       ]
     },
     "bathroom": {
       "name": "Bathroom",
       "adjacent": [
         "hallway"
+      ],
+      "areas": [
+        [
+          322,
+          118,
+          419,
+          210
+        ]
       ]
     }
   },

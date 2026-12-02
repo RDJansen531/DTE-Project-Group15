@@ -96,6 +96,12 @@ Events and transitions (published on `aruba/twin/events`):
   last value is held. Its age is tracked.
 - **Invalid readings** (`value: null`) increase the sensor's invalid count and
   change nothing else.
+- **Sensor fault.** When 12 or more motion sensors are `ON` at the same moment
+  (one person never triggers more than 11), the sensor network is faulty: this
+  happened on 16 Nov 2010, 4 Mar and 2 May 2011. The model sets `sensor_fault`,
+  rolls the resident's room back to where it was 5 seconds before the burst, and
+  ignores motion until 10 minutes after the burst ends. Doors and temperatures
+  are still applied.
 - **Time** advances between readings. The twin estimates the current dataset
   time from the replay speed, so inactivity and open-door durations keep growing
   and `resident_left` can fire when no sensor is speaking.
@@ -141,6 +147,24 @@ on the replay split for the final report figure.
 Most disagreement is during Meal_Preparation and Eating, when the resident moves
 between kitchen and dining area inside one annotated activity.
 
+On the replay split (scored once, at the end) room agreement is 97.6% (baseline
+96.9%), 90.8% of away time is detected and 0.13% of home time is wrongly "away".
+
+**State fidelity against the raw file.** `ml/check_fidelity.py` parses the
+original, uncleaned `data/aruba/raw/aruba.txt` on its own and, at 1,000 random
+moments of a split, compares every sensor's value in the twin with the last raw
+reading before that moment (39,000 checks). Differences are counted as
+deliberate cleaning (`CLOSED` written as `CLOSE`, an unreadable value for which
+the last valid one is kept) or as real mismatches.
+
+| Split | Exact match | Explained by cleaning | Mismatch |
+| --- | ---: | ---: | ---: |
+| Train | 38,999 | 1 | 0 |
+| Replay | 38,985 | 15 | 0 |
+
+The check was itself tested by planting a back-door bug in the model: it then
+reports 300 mismatches.
+
 ## Limitations
 
 - **One resident.** The model tracks a single person. Visitors make motion appear
@@ -156,6 +180,9 @@ between kitchen and dining area inside one annotated activity.
   annotated time on the train split and 97% on validation. Whether the resident
   uses the other bathroom during the day cannot be checked, because no daytime
   toilet activity is annotated.
+- **An open door** cannot be told apart from one left ajar. The front door
+  reports open for 7 to 24 hours on four days in May, each time ending with a
+  normal close reading.
 - **Leaving home** is inferred, since nothing senses the outside. A short trip
   under 5 minutes is not detected, and "away" is reported 5 minutes late (the
   transition carries the time of the actual exit).
@@ -180,14 +207,15 @@ python twin/watch.py
 python replay/replay.py --start 2011-05-01T06:00:00 --end 2011-05-01T12:00:00 --speed 60
 ```
 
-Terminal 2 prints each transition. Terminal 3 shows the resident's room, the
-room temperatures and the doors, updating as the replay runs.
+Terminal 2 prints the transitions other than room changes. Terminal 3 shows the
+resident's room, the room temperatures, the doors and the latest transitions,
+updating as the replay runs.
 
 Without a broker:
 
 ```sh
 python twin/evaluate.py --split validation      # fidelity figures
-python -m unittest discover tests               # 24 tests
+python -m unittest discover tests
 ```
 
 ## Topics

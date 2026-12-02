@@ -1,0 +1,23 @@
+{
+  "split": "train",
+  "moments": 1000,
+  "seed": 7,
+  "checks": 39000,
+  "match": 38999,
+  "explained_by_cleaning": 1,
+  "mismatch": 0,
+  "fidelity": 1.0,
+  "by_sensor_type": {
+    "door": {
+      "match": 2999,
+      "cleaning": 1
+    },
+    "motion": {
+      "match": 31000
+    },
+    "temperature": {
+      "match": 5000
+    }
+  },
+  "mismatch_examples": []
+}

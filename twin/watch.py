@@ -6,6 +6,7 @@ It only reads aruba/twin/state and aruba/twin/events, exactly as the dashboard w
 import argparse
 from collections import deque
 import json
+import os
 import sys
 import threading
 import time
@@ -31,20 +32,30 @@ def render(state, recent):
                  f" (sensor {resident['last_motion_sensor'] or '-'})")
     if state["possible_second_person"]:
         lines.append("           movement in far-apart rooms: possibly more than one person at home")
-    if state.get("activity"):
-        lines.append(f"Activity:  {state['activity']}")
-    lines += ["", f"{'Room':14}{'Resident':10}{'Motion now':22}{'Temperature':14}"]
+    activity = state.get("activity")
+    if activity:
+        note = "guess, low confidence" if activity["is_guess"] else "confident"
+        lines.append(f"Activity:  {activity['label'].upper():8} {activity['confidence']:.0%} ({note}), "
+                     f"since {activity['since'][11:16]}")
+    lines += ["", f"{'Room':19}{'Resident':10}{'Motion now':22}{'Temperature':14}"]
     for room in state["rooms"].values():
         temperature = room["temperature"]
         shown = f"{temperature['celsius']:.1f} C" if temperature else "-"
-        lines.append(f"{room['name']:14}{'HERE' if room['occupied'] else '':10}"
+        lines.append(f"{room['name']:19}{'HERE' if room['occupied'] else '':10}"
                      f"{' '.join(room['active_motion_sensors']) or '-':22}{shown:14}")
     lines.append("")
     for door in state["doors"].values():
         extra = f" for {duration(door['open_seconds'])}" if door["state"] == "OPEN" else ""
-        lines.append(f"{door['name']:14}{door['state']}{extra}")
-    for alert in state.get("alerts") or []:
-        lines.append(f"ALERT: {alert}")
+        lines.append(f"{door['name']:19}{door['state']}{extra}")
+    alerts = state.get("alerts") or []
+    lines += ["", f"Alerts: {len(alerts) or 'none'}"]
+    for alert in alerts:
+        lines.append(f"  ! {alert['message']}")
+    drift = state.get("drift")
+    if drift and "baseline_mean_confidence" in drift:
+        verdict = "MODEL MAY BE OUTDATED" if drift["model_may_be_outdated"] else "model matches its baseline"
+        lines.append(f"Drift:  {verdict} (confidence {drift['mean_confidence']:.2f} over the last "
+                     f"{drift['days_in_window']} days, baseline {drift['baseline_mean_confidence']:.2f})")
     lines += ["", "Latest transitions:"] + [f"  {line}" for line in recent]
     counters = state["counters"]
     lines += ["", f"{counters['events']:,} readings applied, {counters['room_changes']:,} room changes, "
@@ -54,8 +65,8 @@ def render(state, recent):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", default="localhost")
-    parser.add_argument("--port", type=int, default=1883)
+    parser.add_argument("--host", default=os.environ.get("MQTT_HOST", "localhost"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("MQTT_PORT", "1883")))
     args = parser.parse_args()
     try:
         import paho.mqtt.client as mqtt
@@ -73,6 +84,7 @@ def main():
             if message.topic == "aruba/twin/state":
                 latest["state"] = payload
             elif payload["type"] != "sensor_invalid_reading":
+                payload.pop("message", None)
                 details = ", ".join(f"{k}={v}" for k, v in payload.items() if k not in ("type", "timestamp"))
                 recent.append(f"{payload['timestamp'][11:19]}  {payload['type']:18} {details}")
 
@@ -87,7 +99,8 @@ def main():
         while True:
             with lock:
                 text = render(latest["state"], recent) if latest else "Waiting for the twin to publish its state..."
-            sys.stdout.write("\033[2J\033[H" + text + "\n")
+            # Clear the screen and its scrollback, then redraw from the top.
+            sys.stdout.write("\033[H\033[2J\033[3J" + text + "\n")
             sys.stdout.flush()
             time.sleep(0.5)
     except KeyboardInterrupt:

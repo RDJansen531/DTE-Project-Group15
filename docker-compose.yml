@@ -1,0 +1,66 @@
+# The whole digital twin: docker compose up --build
+# Then open http://localhost:8080
+#
+# Before the first run, put new_labeled_data.zip (https://zenodo.org/records/17180309) in data/.
+# Choose what to replay with environment variables, for example:
+#   REPLAY_START=2011-05-03T20:00:00 REPLAY_END=2011-05-03T21:00:00 REPLAY_SPEED=20 docker compose up
+
+services:
+  mosquitto:                       # the message broker
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      # Only the WebSocket port is published, for the browser. The Python services reach the
+      # broker on the internal network, so a Mosquitto already running on the host does not clash.
+      - "9001:9001"
+
+  setup:                           # prepares the data and trains the model, once
+    build: .
+    command: sh docker/setup.sh
+    volumes:
+      - ./data:/app/data
+      - models:/app/models
+
+  twin:                            # the representation model and the ML layer
+    build: .
+    command: python twin/twin.py
+    environment:
+      MQTT_HOST: mosquitto
+    volumes:
+      - ./data:/app/data:ro
+      - models:/app/models:ro
+    depends_on:
+      mosquitto:
+        condition: service_started
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  replay:                          # streams the recorded sensors; waits for Restart when done
+    build: .
+    command: >
+      python replay/replay.py --wait-for-twin 180
+      --start ${REPLAY_START:-2011-05-03T02:00:00}
+      --end ${REPLAY_END:-2011-05-03T09:00:00}
+      --speed ${REPLAY_SPEED:-120}
+    environment:
+      MQTT_HOST: mosquitto
+    volumes:
+      - ./data:/app/data:ro
+    depends_on:
+      twin:
+        condition: service_started
+    restart: on-failure              # retry if the broker was not ready yet
+
+  dashboard:                       # the 3D view, on http://localhost:8080
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      - mosquitto
+
+volumes:
+  models:                          # the trained model stays inside Docker, separate from a local models/ folder

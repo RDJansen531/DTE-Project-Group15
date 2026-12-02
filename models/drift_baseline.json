@@ -1,0 +1,16 @@
+{
+  "predictions": 108657,
+  "mean_confidence": 0.8211828046629671,
+  "low_confidence_share": 0.1993336830576953,
+  "activity_mix": {
+    "Eating": 0.04877734522396164,
+    "Kitchen": 0.3749137193185897,
+    "Leisure": 0.44011890628307426,
+    "Sleep": 0.09427832537250246,
+    "Toilet": 0.00597292397176436,
+    "Work": 0.035938779830107584
+  },
+  "daily_confidence_std": 0.03618864044315135,
+  "max_weekly_mix_distance": 0.07520697786147132,
+  "days": 30
+}

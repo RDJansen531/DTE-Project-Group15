@@ -1,0 +1,23 @@
+{
+  "split": "replay",
+  "moments": 1000,
+  "seed": 7,
+  "checks": 39000,
+  "match": 38985,
+  "explained_by_cleaning": 15,
+  "mismatch": 0,
+  "fidelity": 1.0,
+  "by_sensor_type": {
+    "door": {
+      "match": 2985,
+      "cleaning": 15
+    },
+    "motion": {
+      "match": 31000
+    },
+    "temperature": {
+      "match": 5000
+    }
+  },
+  "mismatch_examples": []
+}

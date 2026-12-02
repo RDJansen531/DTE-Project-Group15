@@ -48,9 +48,31 @@ Useful options for `replay.py`:
 | `--split` | `train`, `validation` or `replay` | `replay` |
 | `--dry-run` | Keep the timing, print instead of publishing. Needs no broker. | off |
 | `--max-events` | Stop after this many readings | none |
+| `--exit-when-done` | Exit at the end instead of waiting for Restart | off |
+| `--wait-for-twin` | Wait up to this many seconds for the twin to report ready | 0 |
 | `--host`, `--port`, `--qos` | Broker address and delivery level | `localhost`, `1883`, `1` |
 
+After the window has played, the replay waits for a Restart from the dashboard.
+Press Ctrl+C to quit, or add `--exit-when-done` to exit straight away. Do not
+pause during the check above: the timing check compares arrival times with the
+schedule and does not know about pauses.
+
 Run the unit tests with `python -m unittest discover tests`.
+
+## Pause, resume and restart
+
+The replay listens on `aruba/replay/control` for `{"command": "pause"}`,
+`{"command": "resume"}` and `{"command": "restart"}`. The dashboard sends these
+from its Pause/Play and Restart buttons.
+
+- **Pause** stops publishing. The time spent paused is added to every later
+  deadline, so the cadence after a pause is exactly the cadence before it.
+- **Resume** continues where it stopped.
+- **Restart** plays the window again from its start, also after it finished. The
+  twin rebuilds the initial situation as on a normal start.
+
+Each change is announced on `aruba/replay/status` (`running`, `paused`,
+`resumed`, `finished`, `interrupted`), retained so late subscribers see it.
 
 ## Topics and messages
 

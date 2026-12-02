@@ -3,3 +3,10 @@
 __pycache__/
 .venv/
 .DS_Store
+
+/data/aruba/
+/data/*.zip
+/models/*.joblib
+__pycache__/
+.venv/
+.DS_Store

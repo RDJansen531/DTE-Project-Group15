@@ -8,10 +8,21 @@ Smart-home digital twin using the CASAS Aruba recording.
 | --- | --- | --- |
 | 1. Dataset | Done | `scripts/prepare_aruba.py`, sections below |
 | 2. Historical replay | Done | `replay/`, [docs/step2_replay.md](docs/step2_replay.md) |
-| 3. Representation model | Ready to verify | `twin/`, `config/home.json`, [docs/step3_model.md](docs/step3_model.md) |
-| 4. Machine learning | Not started | |
-| 5. Visualisation | Not started | |
-| 6. Docker packaging | Not started | |
+| 3. Representation model | Done | `twin/`, `config/home.json`, [docs/step3_model.md](docs/step3_model.md) |
+| 4. Machine learning | Ready to verify | `ml/`, `twin/intelligence.py`, [docs/step4_ml.md](docs/step4_ml.md) |
+| 5. Visualisation | Ready to verify | `dashboard/`, [docs/step5_dashboard.md](docs/step5_dashboard.md) |
+| 6. Docker packaging | Ready to verify | `docker-compose.yml`, [docs/step6_docker.md](docs/step6_docker.md) |
+| Demo | Script ready | [docs/demo_script.md](docs/demo_script.md) |
+
+## Quick start
+
+Put `new_labeled_data.zip` from <https://zenodo.org/records/17180309> in `data/`, then run
+
+```sh
+docker compose up --build
+```
+
+and open <http://localhost:8080>. Details are in [docs/step6_docker.md](docs/step6_docker.md).
 
 ## Prepared dataset
 

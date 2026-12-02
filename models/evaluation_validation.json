@@ -1,0 +1,891 @@
+{
+  "split": "validation",
+  "model": "random_forest",
+  "smoothing_seconds": 0,
+  "alert_limits": "adaptive (re-learned daily)",
+  "daily_limits": [
+    {
+      "date": "2011-04-01",
+      "night_hours": [
+        2,
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 134.85999999999916,
+      "door_open_seconds": {
+        "D001": 1054.487457900003,
+        "D002": 10444.572675600008,
+        "D004": 600.0
+      },
+      "away_seconds": 24498.767148540075
+    },
+    {
+      "date": "2011-04-02",
+      "night_hours": [
+        2,
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 163.17999999999932,
+      "door_open_seconds": {
+        "D001": 1072.2695848499993,
+        "D002": 10444.572675600008,
+        "D004": 600.0
+      },
+      "away_seconds": 23950.869793389953
+    },
+    {
+      "date": "2011-04-03",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 1090.0517117999957,
+        "D002": 10099.428643139994,
+        "D004": 600.0
+      },
+      "away_seconds": 24170.02873545006
+    },
+    {
+      "date": "2011-04-04",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 1107.833838750005,
+        "D002": 10099.428643139994,
+        "D004": 600.0
+      },
+      "away_seconds": 24060.449264420007
+    },
+    {
+      "date": "2011-04-05",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 1107.833838750005,
+        "D002": 9869.332621500002,
+        "D004": 600.0
+      },
+      "away_seconds": 24279.608206479963
+    },
+    {
+      "date": "2011-04-06",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 1090.0517117999957,
+        "D002": 9869.332621500002,
+        "D004": 600.0
+      },
+      "away_seconds": 24279.608206479963
+    },
+    {
+      "date": "2011-04-07",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 1072.2695848499993,
+        "D002": 9869.332621500002,
+        "D004": 600.0
+      },
+      "away_seconds": 24389.18767751002
+    },
+    {
+      "date": "2011-04-08",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 9409.140578220009,
+        "D004": 600.0
+      },
+      "away_seconds": 24498.767148540075
+    },
+    {
+      "date": "2011-04-09",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 9409.140578220009,
+        "D004": 600.0
+      },
+      "away_seconds": 23950.869793389953
+    },
+    {
+      "date": "2011-04-10",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 9409.140578220009,
+        "D004": 600.0
+      },
+      "away_seconds": 24060.449264420007
+    },
+    {
+      "date": "2011-04-11",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8948.94853494002,
+        "D004": 600.0
+      },
+      "away_seconds": 23841.29032236005
+    },
+    {
+      "date": "2011-04-12",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8948.94853494002,
+        "D004": 600.0
+      },
+      "away_seconds": 23622.13138029994
+    },
+    {
+      "date": "2011-04-13",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8948.94853494002,
+        "D004": 600.0
+      },
+      "away_seconds": 23512.551909270038
+    },
+    {
+      "date": "2011-04-14",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8833.90052411996,
+        "D004": 600.0
+      },
+      "away_seconds": 23402.972438239984
+    },
+    {
+      "date": "2011-04-15",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8488.756491660028,
+        "D004": 600.0
+      },
+      "away_seconds": 23402.972438239984
+    },
+    {
+      "date": "2011-04-16",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8488.756491660028,
+        "D004": 600.0
+      },
+      "away_seconds": 23074.23402514997
+    },
+    {
+      "date": "2011-04-17",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8488.756491660028,
+        "D004": 600.0
+      },
+      "away_seconds": 23074.23402514997
+    },
+    {
+      "date": "2011-04-18",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8030.75417075998,
+        "D004": 600.0
+      },
+      "away_seconds": 22855.075083090014
+    },
+    {
+      "date": "2011-04-19",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 8086.88248887001,
+        "D004": 600.0
+      },
+      "away_seconds": 23183.813496180024
+    },
+    {
+      "date": "2011-04-20",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7413.3426715499845,
+        "D004": 600.0
+      },
+      "away_seconds": 22526.33667
+    },
+    {
+      "date": "2011-04-21",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7301.086035330007,
+        "D004": 600.0
+      },
+      "away_seconds": 19192.538052
+    },
+    {
+      "date": "2011-04-22",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7301.086035330007,
+        "D004": 600.0
+      },
+      "away_seconds": 19192.538052
+    },
+    {
+      "date": "2011-04-23",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7301.086035330007,
+        "D004": 600.0
+      },
+      "away_seconds": 19192.538052
+    },
+    {
+      "date": "2011-04-24",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7301.086035330007,
+        "D004": 600.0
+      },
+      "away_seconds": 19192.538052
+    },
+    {
+      "date": "2011-04-25",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7301.086035330007,
+        "D004": 600.0
+      },
+      "away_seconds": 20350.64825271999
+    },
+    {
+      "date": "2011-04-26",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 115.00000000000034,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7301.086035330007,
+        "D004": 600.0
+      },
+      "away_seconds": 20363.80859591
+    },
+    {
+      "date": "2011-04-27",
+      "night_hours": [
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 105.72000000000037,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7301.086035330007,
+        "D004": 600.0
+      },
+      "away_seconds": 20311.16722314999
+    },
+    {
+      "date": "2011-04-28",
+      "night_hours": [
+        2,
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 210.4000000000002,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7132.701081,
+        "D004": 600.0
+      },
+      "away_seconds": 20271.68619357999
+    },
+    {
+      "date": "2011-04-29",
+      "night_hours": [
+        2,
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 211.59999999999997,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7132.701081,
+        "D004": 600.0
+      },
+      "away_seconds": 20258.52585039
+    },
+    {
+      "date": "2011-04-30",
+      "night_hours": [
+        2,
+        3,
+        4
+      ],
+      "night_motion_outside_bedroom": 212.79999999999973,
+      "door_open_seconds": {
+        "D001": 600.0,
+        "D002": 7132.701081,
+        "D004": 600.0
+      },
+      "away_seconds": 20361.897319000003
+    }
+  ],
+  "excluded_as_abnormal": {
+    "sensor_gap (sensor fault)": 1098,
+    "door_open (sensor fault)": 17,
+    "temperature (sensor fault)": 48,
+    "motion_on (sensor fault)": 567,
+    "motion_on": 2,
+    "temperature": 41,
+    "inactivity": 5,
+    "away": 1
+  },
+  "sensor_faults": 0,
+  "motion_ignored_during_fault": 0,
+  "confidence_threshold": 0.6,
+  "motion_readings": 108657,
+  "labelled_readings": 51975,
+  "labelled_hours": 477.09059734805476,
+  "per_reading": {
+    "accuracy": 0.9336796536796537,
+    "macro_f1": 0.8863306948764008,
+    "classes_present": 6,
+    "per_class": {
+      "Sleep": {
+        "support": 1484,
+        "precision": 0.9788359788359788,
+        "recall": 0.9973045822102425,
+        "f1": 0.9879839786381842
+      },
+      "Toilet": {
+        "support": 66,
+        "precision": 0.9428571428571428,
+        "recall": 1.0,
+        "f1": 0.9705882352941176
+      },
+      "Kitchen": {
+        "support": 20124,
+        "precision": 0.9078373434641902,
+        "recall": 0.9618366129994037,
+        "f1": 0.9340571842200507
+      },
+      "Eating": {
+        "support": 765,
+        "precision": 0.6838565022421524,
+        "recall": 0.7973856209150327,
+        "f1": 0.736270368135184
+      },
+      "Leisure": {
+        "support": 28554,
+        "precision": 0.9813809739182874,
+        "recall": 0.9118862506128739,
+        "f1": 0.9453581672294231
+      },
+      "Work": {
+        "support": 982,
+        "precision": 0.5934466019417476,
+        "recall": 0.9959266802443992,
+        "f1": 0.7437262357414449
+      }
+    }
+  },
+  "time_weighted": {
+    "accuracy": 0.984035739604449,
+    "macro_f1": 0.9185112919326217,
+    "classes_present": 6,
+    "per_class": {
+      "Sleep": {
+        "support": 760199.3285689994,
+        "precision": 0.9997874795841108,
+        "recall": 0.9995560979846756,
+        "f1": 0.9996717753956377
+      },
+      "Toilet": {
+        "support": 2428.339511,
+        "precision": 0.8779901641428567,
+        "recall": 1.0,
+        "f1": 0.9350316960191161
+      },
+      "Kitchen": {
+        "support": 112752.07376799981,
+        "precision": 0.9421635049728626,
+        "recall": 0.8736074977714104,
+        "f1": 0.9065913056513374
+      },
+      "Eating": {
+        "support": 11744.159521999998,
+        "precision": 0.7460180433353851,
+        "recall": 0.9215637660341379,
+        "f1": 0.8245510879079526
+      },
+      "Leisure": {
+        "support": 815499.7038409979,
+        "precision": 0.9848690296894094,
+        "recall": 0.9854015419405705,
+        "f1": 0.9851352138529706
+      },
+      "Work": {
+        "support": 14902.545242,
+        "precision": 0.7546859296313618,
+        "recall": 0.9997075610287216,
+        "f1": 0.8600866727687159
+      }
+    }
+  },
+  "majority_baseline_per_reading": {
+    "predicts": "Leisure",
+    "accuracy": 0.5493795093795094,
+    "macro_f1": 0.11819344583938707,
+    "classes_present": 6
+  },
+  "confusion_per_reading": {
+    "Sleep": {
+      "Sleep": 1480,
+      "Toilet": 4,
+      "Kitchen": 0,
+      "Eating": 0,
+      "Leisure": 0,
+      "Work": 0
+    },
+    "Toilet": {
+      "Sleep": 0,
+      "Toilet": 66,
+      "Kitchen": 0,
+      "Eating": 0,
+      "Leisure": 0,
+      "Work": 0
+    },
+    "Kitchen": {
+      "Sleep": 8,
+      "Toilet": 0,
+      "Kitchen": 19356,
+      "Eating": 220,
+      "Leisure": 463,
+      "Work": 77
+    },
+    "Eating": {
+      "Sleep": 0,
+      "Toilet": 0,
+      "Kitchen": 128,
+      "Eating": 610,
+      "Leisure": 27,
+      "Work": 0
+    },
+    "Leisure": {
+      "Sleep": 24,
+      "Toilet": 0,
+      "Kitchen": 1837,
+      "Eating": 62,
+      "Leisure": 26038,
+      "Work": 593
+    },
+    "Work": {
+      "Sleep": 0,
+      "Toilet": 0,
+      "Kitchen": 0,
+      "Eating": 0,
+      "Leisure": 4,
+      "Work": 978
+    }
+  },
+  "confident_predictions": {
+    "share": 0.9507840307840307,
+    "accuracy": 0.9550964243074246
+  },
+  "guesses": {
+    "share": 0.04921596921596921,
+    "accuracy": 0.5199374511336982
+  },
+  "activity_changes_per_day": 288.74735139796644,
+  "alerts": {
+    "days": 29.93620533019676,
+    "raised_by_type": {
+      "away_unusually_long": 1,
+      "room_too_hot": 1,
+      "sensor_invalid_reading": 3,
+      "sensor_stuck_on": 1,
+      "unusual_inactivity": 3
+    },
+    "active_hours_by_type": {
+      "away_unusually_long": 0.3734946475,
+      "room_too_hot": 3.119376621944448,
+      "sensor_invalid_reading": 2.994224518611105,
+      "sensor_stuck_on": 0.012125479444444443,
+      "unusual_inactivity": 3.0200614633333327
+    },
+    "log": [
+      {
+        "timestamp": "2011-04-03T19:32:02.945505",
+        "alert": "unusual_inactivity",
+        "message": "No movement for 42 min in the bedroom. Normal for this room and time of day is under 42 min."
+      },
+      {
+        "timestamp": "2011-04-05T22:40:50.201391",
+        "alert": "unusual_inactivity",
+        "message": "No movement for 1 h 18 min in the living room. Normal for this room and time of day is under 1 h 18 min."
+      },
+      {
+        "timestamp": "2011-04-06T13:40:38.918410",
+        "alert": "sensor_stuck_on",
+        "message": "Motion sensor M014 has reported movement for 10 min without a break. It normally switches off within seconds."
+      },
+      {
+        "timestamp": "2011-04-14T09:56:45.413465",
+        "alert": "sensor_invalid_reading",
+        "message": "Sensor M026 sent 1 unreadable value (last: 'ONM026'). Its last valid reading is kept."
+      },
+      {
+        "timestamp": "2011-04-14T10:19:01.978394",
+        "alert": "sensor_invalid_reading",
+        "message": "Sensor M020 sent 1 unreadable value (last: 'ONM026'). Its last valid reading is kept."
+      },
+      {
+        "timestamp": "2011-04-14T15:30:07.259972",
+        "alert": "room_too_hot",
+        "message": "Kitchen is 36.5 C. Normal range is 15.5 to 36.0 C."
+      },
+      {
+        "timestamp": "2011-04-22T12:36:50.372564",
+        "alert": "unusual_inactivity",
+        "message": "No movement for 30 min in the dining area. Normal for this room and time of day is under 30 min."
+      },
+      {
+        "timestamp": "2011-04-24T15:40:30.657855",
+        "alert": "away_unusually_long",
+        "message": "Out of the house for 5 h 19 min. 99% of earlier trips were shorter than 5 h 19 min."
+      },
+      {
+        "timestamp": "2011-04-25T00:15:41.512656",
+        "alert": "sensor_invalid_reading",
+        "message": "Sensor M010 sent 1 unreadable value (last: 'ONM009'). Its last valid reading is kept."
+      }
+    ]
+  },
+  "drift": {
+    "baseline_mean_confidence": 0.8207092768862556,
+    "daily": [
+      {
+        "date": "2011-04-01",
+        "mean_confidence": 0.8777235220195472,
+        "low_confidence_share": 0.12475579123639409
+      },
+      {
+        "date": "2011-04-02",
+        "mean_confidence": 0.7906307262992947,
+        "low_confidence_share": 0.22262210796915166
+      },
+      {
+        "date": "2011-04-03",
+        "mean_confidence": 0.834701240878633,
+        "low_confidence_share": 0.19646799116997793
+      },
+      {
+        "date": "2011-04-04",
+        "mean_confidence": 0.9169877078476559,
+        "low_confidence_share": 0.07510729613733906
+      },
+      {
+        "date": "2011-04-05",
+        "mean_confidence": 0.8048317352774887,
+        "low_confidence_share": 0.22151277013752455
+      },
+      {
+        "date": "2011-04-06",
+        "mean_confidence": 0.8771006242794338,
+        "low_confidence_share": 0.12204989885367498
+      },
+      {
+        "date": "2011-04-07",
+        "mean_confidence": 0.7743020759567794,
+        "low_confidence_share": 0.24666779146279738
+      },
+      {
+        "date": "2011-04-08",
+        "mean_confidence": 0.7701619790801457,
+        "low_confidence_share": 0.26666666666666666
+      },
+      {
+        "date": "2011-04-09",
+        "mean_confidence": 0.828950878280716,
+        "low_confidence_share": 0.2112431179368299
+      },
+      {
+        "date": "2011-04-10",
+        "mean_confidence": 0.7732619016664771,
+        "low_confidence_share": 0.23408347759184459
+      },
+      {
+        "date": "2011-04-11",
+        "mean_confidence": 0.826267688694906,
+        "low_confidence_share": 0.19835636906985432
+      },
+      {
+        "date": "2011-04-12",
+        "mean_confidence": 0.8174707153926367,
+        "low_confidence_share": 0.18083961248654468
+      },
+      {
+        "date": "2011-04-13",
+        "mean_confidence": 0.8476261240943149,
+        "low_confidence_share": 0.17733644859813083
+      },
+      {
+        "date": "2011-04-14",
+        "mean_confidence": 0.8533946495269519,
+        "low_confidence_share": 0.16240706319702602
+      },
+      {
+        "date": "2011-04-15",
+        "mean_confidence": 0.7932800303607311,
+        "low_confidence_share": 0.24396583735610844
+      },
+      {
+        "date": "2011-04-16",
+        "mean_confidence": 0.8272606434508991,
+        "low_confidence_share": 0.17101665423813076
+      },
+      {
+        "date": "2011-04-17",
+        "mean_confidence": 0.7885087527471939,
+        "low_confidence_share": 0.25963718820861675
+      },
+      {
+        "date": "2011-04-18",
+        "mean_confidence": 0.8640859847695563,
+        "low_confidence_share": 0.15683934113153497
+      },
+      {
+        "date": "2011-04-19",
+        "mean_confidence": 0.8226067624836807,
+        "low_confidence_share": 0.17105707531239447
+      },
+      {
+        "date": "2011-04-20",
+        "mean_confidence": 0.8254471307246115,
+        "low_confidence_share": 0.19150467962562995
+      },
+      {
+        "date": "2011-04-21",
+        "mean_confidence": 0.8117572343595987,
+        "low_confidence_share": 0.21478439425051335
+      },
+      {
+        "date": "2011-04-22",
+        "mean_confidence": 0.7870319619481908,
+        "low_confidence_share": 0.25575554625366265
+      },
+      {
+        "date": "2011-04-23",
+        "mean_confidence": 0.8779271380315493,
+        "low_confidence_share": 0.12625482625482626
+      },
+      {
+        "date": "2011-04-24",
+        "mean_confidence": 0.8265785979626656,
+        "low_confidence_share": 0.21241685144124167
+      },
+      {
+        "date": "2011-04-25",
+        "mean_confidence": 0.8424132326478424,
+        "low_confidence_share": 0.19016968987712113
+      },
+      {
+        "date": "2011-04-26",
+        "mean_confidence": 0.847202352467789,
+        "low_confidence_share": 0.1732633279483037
+      },
+      {
+        "date": "2011-04-27",
+        "mean_confidence": 0.7783229362897672,
+        "low_confidence_share": 0.26768377253814146
+      },
+      {
+        "date": "2011-04-28",
+        "mean_confidence": 0.801702685986099,
+        "low_confidence_share": 0.24493731918997108
+      },
+      {
+        "date": "2011-04-29",
+        "mean_confidence": 0.7830633022331878,
+        "low_confidence_share": 0.2780332507958967
+      }
+    ],
+    "final_status": {
+      "days_in_window": 7,
+      "predictions": 21071,
+      "mean_confidence": 0.8102496098555574,
+      "low_confidence_share": 0.22879787385506145,
+      "activity_mix": {
+        "Eating": 0.03013620616012529,
+        "Kitchen": 0.3228608039485549,
+        "Leisure": 0.4682739309952067,
+        "Sleep": 0.12870770252954297,
+        "Toilet": 0.008495088035688861,
+        "Work": 0.04152626833088131
+      },
+      "model_may_be_outdated": false,
+      "reasons": [],
+      "mix_distance_from_baseline": 0.06958045843913542,
+      "baseline_mean_confidence": 0.8207092768862556
+    }
+  },
+  "alerts_with_static_limits": {
+    "days": 29.93620533019676,
+    "raised_by_type": {
+      "night_wandering": 2,
+      "room_too_hot": 1,
+      "sensor_invalid_reading": 3,
+      "sensor_stuck_on": 1,
+      "unusual_inactivity": 1
+    },
+    "active_hours_by_type": {
+      "night_wandering": 0.5850256327777777,
+      "room_too_hot": 2.7011248019444474,
+      "sensor_invalid_reading": 2.994224518611105,
+      "sensor_stuck_on": 0.012125479444444443,
+      "unusual_inactivity": 1.0358995716666668
+    },
+    "log": [
+      {
+        "timestamp": "2011-04-06T13:40:38.918410",
+        "alert": "sensor_stuck_on",
+        "message": "Motion sensor M014 has reported movement for 10 min without a break. It normally switches off within seconds."
+      },
+      {
+        "timestamp": "2011-04-14T09:56:45.413465",
+        "alert": "sensor_invalid_reading",
+        "message": "Sensor M026 sent 1 unreadable value (last: 'ONM026'). Its last valid reading is kept."
+      },
+      {
+        "timestamp": "2011-04-14T10:19:01.978394",
+        "alert": "sensor_invalid_reading",
+        "message": "Sensor M020 sent 1 unreadable value (last: 'ONM026'). Its last valid reading is kept."
+      },
+      {
+        "timestamp": "2011-04-14T15:50:22.425937",
+        "alert": "room_too_hot",
+        "message": "Kitchen is 38.0 C. Normal range is 15.5 to 37.5 C."
+      },
+      {
+        "timestamp": "2011-04-25T00:15:41.512656",
+        "alert": "sensor_invalid_reading",
+        "message": "Sensor M010 sent 1 unreadable value (last: 'ONM009'). Its last valid reading is kept."
+      },
+      {
+        "timestamp": "2011-04-29T00:40:31.475175",
+        "alert": "unusual_inactivity",
+        "message": "No movement for 3 h 01 min in the bedroom. Normal for this room and time of day is under 3 h 01 min."
+      },
+      {
+        "timestamp": "2011-04-29T05:46:32.127492",
+        "alert": "night_wandering",
+        "message": "273 movements outside the bedroom tonight. 99% of nights have at most 273."
+      },
+      {
+        "timestamp": "2011-04-30T05:38:20.325503",
+        "alert": "night_wandering",
+        "message": "273 movements outside the bedroom tonight. 99% of nights have at most 273."
+      }
+    ]
+  }
+}

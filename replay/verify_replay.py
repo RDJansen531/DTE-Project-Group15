@@ -8,6 +8,7 @@ import argparse
 from collections import Counter
 from datetime import datetime
 import json
+import os
 import sys
 import threading
 import time
@@ -57,8 +58,8 @@ def check(messages, status, prefix, tolerance_ms):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", default="localhost")
-    parser.add_argument("--port", type=int, default=1883)
+    parser.add_argument("--host", default=os.environ.get("MQTT_HOST", "localhost"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("MQTT_PORT", "1883")))
     parser.add_argument("--topic-prefix", default="aruba/sensors")
     parser.add_argument("--tolerance-ms", type=float, default=50.0)
     parser.add_argument("--timeout", type=float, default=3600.0, help="give up after this many seconds")
@@ -85,9 +86,12 @@ def main():
                 status.update(payload)
                 started.set()
                 print(f"Replay started: {payload}", flush=True)
-            elif started.is_set():
+            elif started.is_set() and payload.get("state") in ("finished", "interrupted"):
                 status.update(payload)
                 done.set()
+            elif payload.get("state") == "paused":
+                print("Note: the replay was paused, so the timing check will fail. "
+                      "Run the check without pausing.", flush=True)
             return
         messages.append((arrival, message.topic, payload))
 

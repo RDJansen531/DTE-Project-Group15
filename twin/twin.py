@@ -12,6 +12,7 @@ import argparse
 from datetime import datetime, timedelta
 import gzip
 import json
+import os
 from pathlib import Path
 import sys
 import threading
@@ -24,9 +25,10 @@ ROOT = Path(__file__).resolve().parents[1]
 STATUS_TOPIC = "aruba/replay/status"
 STATE_TOPIC = "aruba/twin/state"
 EVENTS_TOPIC = "aruba/twin/events"
+TWIN_STATUS_TOPIC = "aruba/twin/status"
 
 
-def build_initial_model(home, data, split, start):
+def build_initial_model(home, data, split, start, on_event=None):
     """Initial situation at dataset time ``start``.
 
     Load the snapshot taken at the split start, then apply the recorded readings
@@ -43,6 +45,8 @@ def build_initial_model(home, data, split, start):
                 if datetime.fromisoformat(event["timestamp"]) >= start:
                     break
                 model.apply(event)
+                if on_event:
+                    on_event(model, event)
                 applied += 1
     model.tick(start)
     for key in model.counters:      # count only what happens during the replay itself
@@ -51,8 +55,9 @@ def build_initial_model(home, data, split, start):
 
 
 class Twin:
-    def __init__(self, home, data, publish, clock=time.monotonic, log=print):
+    def __init__(self, home, data, publish, clock=time.monotonic, log=print, intelligence=None):
         self.home, self.data, self.publish, self.clock, self.log = home, data, publish, clock, log
+        self.intelligence = intelligence      # activity recognition, alerts and drift (Step 4)
         self.lock = threading.Lock()
         self.model = HomeModel(home)
         self.speed, self.end = None, None
@@ -64,7 +69,11 @@ class Twin:
         with self.lock:
             if status.get("state") == "running":
                 start = datetime.fromisoformat(status["dataset_start"])
-                self.model, applied = build_initial_model(self.home, self.data, status["split"], start)
+                warm = None
+                if self.intelligence:
+                    self.intelligence.reset()
+                    warm = self.intelligence.warm
+                self.model, applied = build_initial_model(self.home, self.data, status["split"], start, warm)
                 self.speed = float(status["speed"])
                 self.end = datetime.fromisoformat(status["dataset_end"])
                 self.anchor = (start, self.clock())
@@ -73,17 +82,28 @@ class Twin:
                          f"Initial situation built from the snapshot plus {applied:,} earlier readings: "
                          f"resident {resident['presence']}, room {resident['room_name']}.")
                 self.dirty = True
-            elif self.speed is not None:
+            elif status.get("state") == "paused" and self.speed is not None:
+                self.paused_speed, self.speed = self.speed, None      # freeze dataset time
+                self.log(f"Replay paused at dataset time {self.model.now.isoformat()[:19]}.")
+                self.dirty = True
+            elif status.get("state") == "resumed" and getattr(self, "paused_speed", None):
+                self.speed, self.paused_speed = self.paused_speed, None
+                self.anchor = (self.model.now, self.clock())          # carry on from where it froze
+                self.log("Replay resumed.")
+            elif self.speed is not None or getattr(self, "paused_speed", None):
                 self.log(f"Replay {status.get('state')}: {status.get('published', '?')} readings published, "
                          f"{self.model.counters['events']} applied by the twin.")
-                self.speed = None     # stop the clock, keep the last state
+                self.speed = self.paused_speed = None     # stop the clock, keep the last state
                 self.dirty = True
 
     def on_sensor(self, event):
         with self.lock:
             stamp = datetime.fromisoformat(event["timestamp"])
             self.anchor = (stamp, self.clock())
-            self._emit(self.model.apply(event))
+            transitions = self.model.apply(event)
+            if self.intelligence:
+                transitions += self.intelligence.on_event(self.model, event)
+            self._emit(transitions)
             self.dirty = True
 
     def step(self, min_interval=0.2, max_interval=1.0):
@@ -93,6 +113,8 @@ class Twin:
             if self.speed and self.anchor:
                 estimate = self.anchor[0] + timedelta(seconds=(wall - self.anchor[1]) * self.speed)
                 transitions = self.model.tick(min(estimate, self.end))
+                if self.intelligence:
+                    transitions += self.intelligence.on_tick(self.model, self.model.now)
                 if transitions:
                     self._emit(transitions)
                     self.dirty = True
@@ -104,7 +126,7 @@ class Twin:
     def _emit(self, transitions):
         for transition in transitions:
             self.publish(EVENTS_TOPIC, transition, retain=False)
-            if transition["type"] != "sensor_invalid_reading":
+            if transition["type"] not in ("sensor_invalid_reading", "room_entered"):
                 details = ", ".join(f"{k}={v}" for k, v in transition.items() if k not in ("type", "timestamp"))
                 self.log(f"{transition['timestamp'][:19]}  {transition['type']:18} {details}")
 
@@ -114,10 +136,22 @@ def main():
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, default=ROOT / "data" / "aruba")
     parser.add_argument("--home", type=Path, default=ROOT / "config" / "home.json")
-    parser.add_argument("--host", default="localhost")
-    parser.add_argument("--port", type=int, default=1883)
+    parser.add_argument("--models", type=Path, default=ROOT / "models",
+                        help="directory written by ml/train.py")
+    parser.add_argument("--host", default=os.environ.get("MQTT_HOST", "localhost"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("MQTT_PORT", "1883")))
     parser.add_argument("--topic-prefix", default="aruba/sensors")
     args = parser.parse_args()
+
+    home = load_home(args.home)
+    try:
+        from intelligence import Intelligence
+        intelligence = Intelligence(home, args.models)
+        print(f"Activity model loaded: {intelligence.model_name}, "
+              f"{len(intelligence.classes)} activities, alerts and drift monitoring on.")
+    except (ImportError, FileNotFoundError) as error:
+        intelligence = None
+        print(f"Running without machine learning ({error}). Run: python ml/train.py")
 
     try:
         import paho.mqtt.client as mqtt
@@ -129,10 +163,12 @@ def main():
     def publish(topic, payload, retain):
         client.publish(topic, json.dumps(payload, separators=(",", ":")), qos=1, retain=retain)
 
-    twin = Twin(load_home(args.home), args.data, publish)
+    twin = Twin(home, args.data, publish, intelligence=intelligence)
 
     def on_connect(client, userdata, flags, reason_code, properties):
         client.subscribe([(STATUS_TOPIC, 1), (f"{args.topic_prefix}/#", 1)])
+        # Tell the replay (and the dashboard) that the twin is listening.
+        client.publish(TWIN_STATUS_TOPIC, json.dumps({"state": "ready"}), qos=1, retain=True)
 
     def on_message(client, userdata, message):
         payload = json.loads(message.payload)
@@ -142,6 +178,7 @@ def main():
             twin.on_sensor(payload)
 
     client.on_connect, client.on_message = on_connect, on_message
+    client.will_set(TWIN_STATUS_TOPIC, json.dumps({"state": "offline"}), qos=1, retain=True)
     try:
         client.connect(args.host, args.port, keepalive=60)
     except OSError as error:
@@ -154,6 +191,7 @@ def main():
             time.sleep(0.05)
     except KeyboardInterrupt:
         pass
+    client.publish(TWIN_STATUS_TOPIC, json.dumps({"state": "offline"}), qos=1, retain=True).wait_for_publish(timeout=5)
     client.loop_stop()
     client.disconnect()
 

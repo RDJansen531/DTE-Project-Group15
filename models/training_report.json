@@ -1,0 +1,338 @@
+{
+  "trained_on": "train split (2010-11-04 to 2011-03-31)",
+  "selected_on": "validation split (2011-04-01 to 2011-04-30)",
+  "classes": [
+    "Sleep",
+    "Toilet",
+    "Kitchen",
+    "Eating",
+    "Leisure",
+    "Work"
+  ],
+  "labelled_training_readings": 232036,
+  "labelled_validation_readings": 51975,
+  "training_class_counts": {
+    "Eating": 5923,
+    "Kitchen": 95381,
+    "Leisure": 112801,
+    "Sleep": 12135,
+    "Toilet": 488,
+    "Work": 5308
+  },
+  "comparison_on_validation": {
+    "majority_class_baseline": {
+      "accuracy": 0.5493795093795094,
+      "macro_f1": 0.11819344583938705,
+      "per_class": {
+        "Sleep": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1484
+        },
+        "Toilet": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 66
+        },
+        "Kitchen": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 20124
+        },
+        "Eating": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 765
+        },
+        "Leisure": {
+          "precision": 0.5493795093795094,
+          "recall": 1.0,
+          "f1": 0.7091606750363223,
+          "support": 28554
+        },
+        "Work": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 982
+        }
+      },
+      "predicts": "Leisure"
+    },
+    "logistic_regression": {
+      "accuracy": 0.9168831168831169,
+      "macro_f1": 0.8138322040547474,
+      "per_class": {
+        "Sleep": {
+          "precision": 0.8669064748201439,
+          "recall": 0.9743935309973046,
+          "f1": 0.9175126903553299,
+          "support": 1484
+        },
+        "Toilet": {
+          "precision": 0.7415730337078652,
+          "recall": 1.0,
+          "f1": 0.8516129032258064,
+          "support": 66
+        },
+        "Kitchen": {
+          "precision": 0.9198835028137032,
+          "recall": 0.9260087457761876,
+          "f1": 0.9229359615670348,
+          "support": 20124
+        },
+        "Eating": {
+          "precision": 0.35954500494559843,
+          "recall": 0.9503267973856209,
+          "f1": 0.521707929673484,
+          "support": 765
+        },
+        "Leisure": {
+          "precision": 0.9839066432766379,
+          "recall": 0.903551166211389,
+          "f1": 0.9420184022199504,
+          "support": 28554
+        },
+        "Work": {
+          "precision": 0.5716783216783217,
+          "recall": 0.9989816700610998,
+          "f1": 0.7272053372868792,
+          "support": 982
+        }
+      },
+      "fit_seconds": 4.6
+    },
+    "random_forest": {
+      "accuracy": 0.933949013949014,
+      "macro_f1": 0.884679371628622,
+      "per_class": {
+        "Sleep": {
+          "precision": 0.9781601588352085,
+          "recall": 0.9959568733153639,
+          "f1": 0.9869782971619365,
+          "support": 1484
+        },
+        "Toilet": {
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1": 0.9565217391304348,
+          "support": 66
+        },
+        "Kitchen": {
+          "precision": 0.9089328508998638,
+          "recall": 0.9611906181673624,
+          "f1": 0.9343316024634706,
+          "support": 20124
+        },
+        "Eating": {
+          "precision": 0.6875,
+          "recall": 0.8052287581699347,
+          "f1": 0.7417218543046358,
+          "support": 765
+        },
+        "Leisure": {
+          "precision": 0.9810645987050143,
+          "recall": 0.9126917419625972,
+          "f1": 0.9456438912877826,
+          "support": 28554
+        },
+        "Work": {
+          "precision": 0.5923682616596002,
+          "recall": 0.9959266802443992,
+          "f1": 0.7428788454234714,
+          "support": 982
+        }
+      },
+      "fit_seconds": 9.2
+    },
+    "gradient_boosting": {
+      "accuracy": 0.9377777777777778,
+      "macro_f1": 0.8774271212680597,
+      "per_class": {
+        "Sleep": {
+          "precision": 0.9210526315789473,
+          "recall": 0.9905660377358491,
+          "f1": 0.9545454545454546,
+          "support": 1484
+        },
+        "Toilet": {
+          "precision": 0.9565217391304348,
+          "recall": 1.0,
+          "f1": 0.9777777777777777,
+          "support": 66
+        },
+        "Kitchen": {
+          "precision": 0.9219769070969612,
+          "recall": 0.9483204134366925,
+          "f1": 0.9349631335276682,
+          "support": 20124
+        },
+        "Eating": {
+          "precision": 0.5063721325403568,
+          "recall": 0.7790849673202614,
+          "f1": 0.6138002059732235,
+          "support": 765
+        },
+        "Leisure": {
+          "precision": 0.9814020557568587,
+          "recall": 0.9295720389437557,
+          "f1": 0.9547841726618705,
+          "support": 28554
+        },
+        "Work": {
+          "precision": 0.707492795389049,
+          "recall": 1.0,
+          "f1": 0.8286919831223629,
+          "support": 982
+        }
+      },
+      "fit_seconds": 12.5
+    }
+  },
+  "selected_model": "random_forest",
+  "smoothing_on_validation": {
+    "0": {
+      "accuracy": 0.933949013949014,
+      "macro_f1": 0.884679371628622
+    },
+    "15": {
+      "accuracy": 0.9254641654641654,
+      "macro_f1": 0.8308353193021492
+    },
+    "30": {
+      "accuracy": 0.9241558441558442,
+      "macro_f1": 0.8232624718241442
+    },
+    "60": {
+      "accuracy": 0.9241750841750842,
+      "macro_f1": 0.8201936028894404
+    },
+    "120": {
+      "accuracy": 0.9242135642135643,
+      "macro_f1": 0.8240520436632379
+    }
+  },
+  "selected_smoothing_seconds": 0,
+  "selected_model_with_smoothing": {
+    "accuracy": 0.933949013949014,
+    "macro_f1": 0.884679371628622,
+    "per_class": {
+      "Sleep": {
+        "precision": 0.9781601588352085,
+        "recall": 0.9959568733153639,
+        "f1": 0.9869782971619365,
+        "support": 1484
+      },
+      "Toilet": {
+        "precision": 0.9166666666666666,
+        "recall": 1.0,
+        "f1": 0.9565217391304348,
+        "support": 66
+      },
+      "Kitchen": {
+        "precision": 0.9089328508998638,
+        "recall": 0.9611906181673624,
+        "f1": 0.9343316024634706,
+        "support": 20124
+      },
+      "Eating": {
+        "precision": 0.6875,
+        "recall": 0.8052287581699347,
+        "f1": 0.7417218543046358,
+        "support": 765
+      },
+      "Leisure": {
+        "precision": 0.9810645987050143,
+        "recall": 0.9126917419625972,
+        "f1": 0.9456438912877826,
+        "support": 28554
+      },
+      "Work": {
+        "precision": 0.5923682616596002,
+        "recall": 0.9959266802443992,
+        "f1": 0.7428788454234714,
+        "support": 982
+      }
+    }
+  },
+  "confidence_threshold": {
+    "value": 0.6,
+    "share_of_predictions_at_or_above": 0.9518422318422318,
+    "accuracy_at_or_above": 0.9553282664941786,
+    "target_accuracy": 0.95
+  },
+  "top_features": [
+    {
+      "feature": "log_since_motion_ensuite",
+      "importance": 0.06853919406117046
+    },
+    {
+      "feature": "log_since_motion_office",
+      "importance": 0.06307283296384164
+    },
+    {
+      "feature": "log_since_motion_kitchen",
+      "importance": 0.06266635096302782
+    },
+    {
+      "feature": "resident_in_office",
+      "importance": 0.053441697787470106
+    },
+    {
+      "feature": "log_since_motion_dining",
+      "importance": 0.04635558535002748
+    },
+    {
+      "feature": "log_since_motion_living",
+      "importance": 0.043758019477131045
+    },
+    {
+      "feature": "resident_in_living",
+      "importance": 0.04372051779924149
+    },
+    {
+      "feature": "log_since_motion_bedroom",
+      "importance": 0.04276114191525142
+    },
+    {
+      "feature": "count5m_M003",
+      "importance": 0.03946084932705942
+    },
+    {
+      "feature": "count5m_M026",
+      "importance": 0.03811499493253023
+    },
+    {
+      "feature": "count5m_M014",
+      "importance": 0.03566395012239331
+    },
+    {
+      "feature": "resident_in_kitchen",
+      "importance": 0.035255453906198816
+    },
+    {
+      "feature": "resident_in_dining",
+      "importance": 0.03299955564517017
+    },
+    {
+      "feature": "count5m_M009",
+      "importance": 0.03125810452848679
+    },
+    {
+      "feature": "last_sensor_M014",
+      "importance": 0.027467389607681594
+    }
+  ],
+  "alerts_raised_on_validation": {
+    "night_wandering": 2,
+    "room_too_hot": 1,
+    "sensor_invalid_reading": 3,
+    "sensor_stuck_on": 1,
+    "unusual_inactivity": 1
+  },
+  "validation_days": 30
+}

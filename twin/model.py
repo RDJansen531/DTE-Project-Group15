@@ -19,6 +19,10 @@ AWAY_AFTER = timedelta(minutes=5)             # silence after using an exit door
 EXIT_WINDOW = timedelta(minutes=3)            # how close door use and last motion must be
 MULTI_PERSON_WINDOW = timedelta(minutes=10)
 MULTI_PERSON_JUMPS = 3                        # rejected jumps in the window that suggest a visitor
+FAULT_MOTION_SENSORS = 12                     # this many motion sensors ON at once is a system fault:
+                                              # in seven months of normal life the most was 11
+FAULT_HOLD = timedelta(minutes=10)            # keep reporting a fault this long after it ends
+FAULT_ROLLBACK = timedelta(seconds=5)         # readings this close before a detected fault were part of it
 
 
 def load_home(path):
@@ -45,10 +49,17 @@ class HomeModel:
         self.rejected_jumps = deque()
         self.last_exit_door_use = None  # (door, timestamp)
         self.counters = {"events": 0, "invalid": 0, "room_changes": 0,
-                         "confirmed_jumps": 0, "rejected_jumps": 0}
+                         "confirmed_jumps": 0, "rejected_jumps": 0, "faults": 0,
+                         "motion_ignored_during_fault": 0}
+        self.motion_on = set()        # motion sensors whose last valid reading is ON
+        self.recent_states = deque()  # (time, resident state) before recent motion readings
+        self.fault = {"active": False, "since": None, "last": None, "peak": 0}
         # Filled in by the machine-learning step.
         self.activity = None
         self.alerts = []
+        self.drift = None
+        self.activity_24h = None
+        self.alert_limits = None
 
     # ----- initial situation ------------------------------------------------
 
@@ -63,6 +74,8 @@ class HomeModel:
             if observation:
                 stamp = datetime.fromisoformat(observation["timestamp"])
                 self._store(sensor, observation["value"], stamp)
+                if self.layout[sensor]["sensor_type"] == "motion" and observation["value"] == "ON":
+                    self.motion_on.add(sensor)
             motion_on = record.get("last_motion_on")
             if motion_on:
                 stamp = datetime.fromisoformat(motion_on)
@@ -115,8 +128,41 @@ class HomeModel:
                 sensor=sensor, door=name))
             if sensor in self.home["exit_doors"]:
                 self.last_exit_door_use = (sensor, stamp)
-        elif kind == "motion" and event["value"] == "ON":
-            transitions += self._motion(sensor, stamp)
+        elif kind == "motion":
+            if not self.fault["active"]:
+                self.recent_states.append((stamp, dict(self.resident)))
+                # Keep one state older than the window, so there is always one to go back to.
+                while len(self.recent_states) > 1 and stamp - self.recent_states[1][0] > 6 * FAULT_ROLLBACK:
+                    self.recent_states.popleft()
+            (self.motion_on.add if event["value"] == "ON" else self.motion_on.discard)(sensor)
+            transitions += self._check_fault(stamp)
+            if event["value"] == "ON":
+                if len(self.motion_on) >= FAULT_MOTION_SENSORS:
+                    # Physically impossible for one person: do not let it move the resident.
+                    self.counters["motion_ignored_during_fault"] += 1
+                else:
+                    transitions += self._motion(sensor, stamp)
+        return transitions
+
+    def _check_fault(self, now):
+        transitions = []
+        fault, count = self.fault, len(self.motion_on)
+        if count >= FAULT_MOTION_SENSORS:
+            if not fault["active"]:
+                fault.update(active=True, since=now, peak=0)
+                self.counters["faults"] += 1
+                # The readings just before detection were part of the fault: undo what they did.
+                before = [state for moment, state in self.recent_states if moment < now - FAULT_ROLLBACK]
+                if before:
+                    self.resident.update(before[-1])
+                    self.pending_jump = None
+                transitions.append(self._transition("sensor_fault_started", now, motion_sensors_on=count,
+                                                    resident_restored_to=self.resident["room"]))
+            fault["last"] = now
+            fault["peak"] = max(fault["peak"], count)
+        elif fault["active"] and now - fault["last"] >= FAULT_HOLD:
+            fault["active"] = False
+            transitions.append(self._transition("sensor_fault_ended", now, peak=fault["peak"]))
         return transitions
 
     def _motion(self, sensor, stamp):
@@ -161,7 +207,7 @@ class HomeModel:
         if self.now and now < self.now:
             return []
         self.now = now
-        transitions = []
+        transitions = self._check_fault(now)
         while self.rejected_jumps and now - self.rejected_jumps[0] > MULTI_PERSON_WINDOW:
             self.rejected_jumps.popleft()
         resident = self.resident
@@ -216,6 +262,10 @@ class HomeModel:
                 "location_unconfirmed_room": self.pending_jump[0] if self.pending_jump else None,
             },
             "possible_second_person": len(self.rejected_jumps) >= MULTI_PERSON_JUMPS,
+            "sensor_fault": {
+                "active": self.fault["active"], "since": iso(self.fault["since"]) if self.fault["active"] else None,
+                "motion_sensors_on": len(self.motion_on), "threshold": FAULT_MOTION_SENSORS,
+            },
             "rooms": rooms,
             "doors": {sensor: {
                 "name": self.home["exit_doors"].get(sensor, {}).get("name", sensor),
@@ -228,5 +278,8 @@ class HomeModel:
             } for sensor, record in self.sensors.items()},
             "activity": self.activity,
             "alerts": self.alerts,
+            "drift": self.drift,
+            "activity_24h": self.activity_24h,
+            "alert_limits": self.alert_limits,
             "counters": dict(self.counters),
         }

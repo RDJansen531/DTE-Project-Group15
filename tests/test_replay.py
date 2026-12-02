@@ -72,6 +72,56 @@ class ReplayTiming(unittest.TestCase):
         self.assertEqual(result["distinct_topics"], 3)
 
 
+class PauseAndRestart(unittest.TestCase):
+    def test_pause_delays_everything_after_it_by_the_pause_length(self):
+        t_zero, events = make_events([0, 10, 20, 30])
+        clock, sent = FakeClock(), []
+        control = replay.Control(clock=clock)
+
+        def publish(event):
+            sent.append(clock.now)
+            if len(sent) == 2:
+                control.command("pause")
+                clock.now += 25            # paused for 25 s of wall time
+                control.command("resume")
+            return "topic"
+
+        result = replay.run(events, publish, t_zero, 1, clock=clock, sleep=clock.sleep,
+                            report_every=1e9, control=control)
+        self.assertEqual([round(t - 1000.0, 6) for t in sent], [0, 10, 45, 55])
+        self.assertLess(result["lateness_ms"]["max"], 1e-3)    # still exactly on schedule
+        self.assertAlmostEqual(result["paused_seconds"], 25)
+
+    def test_nothing_is_published_while_paused_and_restart_stops_the_run(self):
+        t_zero, events = make_events([0, 5, 10])
+        clock, sent = FakeClock(), []
+        control = replay.Control(clock=clock)
+        control.command("pause")
+        calls = {"sleeps": 0}
+
+        def sleep(seconds):
+            clock.sleep(seconds)
+            calls["sleeps"] += 1
+            if calls["sleeps"] == 50:          # after 5 s of pause, someone presses Restart
+                control.command("restart")
+
+        result = replay.run(events, lambda e: sent.append(e) or "t", t_zero, 1, clock=clock,
+                            sleep=sleep, report_every=1e9, control=control)
+        self.assertEqual(sent, [])
+        self.assertEqual(result["published"], 0)
+        self.assertTrue(control.restart)
+
+    def test_commands_only_change_state_when_they_make_sense(self):
+        control = replay.Control(clock=FakeClock())
+        self.assertIsNone(control.command("resume"))           # not paused
+        self.assertEqual(control.command("pause"), "paused")
+        self.assertIsNone(control.command("pause"))            # already paused
+        self.assertEqual(control.command("play"), "running")
+        self.assertEqual(control.command("restart"), "restarting")
+        control.reset()
+        self.assertFalse(control.restart or control.paused)
+
+
 class VerifierChecks(unittest.TestCase):
     def build(self, speed=60, skew=0.0):
         t_zero, events = make_events([0, 30, 60, 600])

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aruba Digital Twin</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+    } }
+  </script>
+  <script src="./vendor/mqtt.min.js"></script>
+</head>
+<body>
+  <div id="scene"></div>
+
+  <header>
+    <div class="title">Aruba Digital Twin <span class="sub">smart home, one resident</span></div>
+    <div class="clock">
+      <span id="clock-date">waiting for data</span>
+      <span id="clock-time"></span>
+    </div>
+    <div class="status">
+      <div class="controls">
+        <button id="play-pause" disabled title="Pause or resume the replay">Pause</button>
+        <button id="restart" disabled title="Play the replay again from its start">Restart</button>
+      </div>
+      <span id="replay-status">no replay yet</span>
+      <span id="connection" class="pill off">broker: connecting</span>
+    </div>
+  </header>
+
+  <aside class="left">
+    <section class="card" id="resident-card">
+      <h2>Resident</h2>
+      <div class="big" id="resident-where">Unknown</div>
+      <div class="muted" id="resident-since"></div>
+      <div class="row"><span>Last movement</span><b id="resident-inactive">-</b></div>
+      <div class="note warn hidden" id="second-person">Movement in far-apart rooms: possibly more than one person at home</div>
+      <div class="note bad hidden" id="fault-note">Sensor fault: many sensors fired at once. Location and activity are unreliable.</div>
+    </section>
+
+    <section class="card" id="activity-card">
+      <h2>Activity <span class="badge hidden" id="activity-guess">guess</span></h2>
+      <div class="big" id="activity-label">-</div>
+      <div class="muted" id="activity-since"></div>
+      <div id="activity-bars"></div>
+    </section>
+
+    <section class="card">
+      <h2>Doors</h2>
+      <div id="doors"></div>
+    </section>
+
+    <section class="card">
+      <h2>Rooms</h2>
+      <div id="rooms"></div>
+    </section>
+  </aside>
+
+  <aside class="right">
+    <section class="card" id="alerts-card">
+      <h2>Alerts <span class="count" id="alert-count">0</span></h2>
+      <div id="alerts"><div class="muted">No active alerts</div></div>
+    </section>
+
+    <section class="card">
+      <h2>Sensor health</h2>
+      <div id="health"></div>
+      <div class="muted small" id="limits-info"></div>
+    </section>
+
+    <section class="card">
+      <h2>Last 24 hours</h2>
+      <div class="muted" id="day-covered">Waiting for the replay</div>
+      <div id="day-bars"></div>
+    </section>
+
+    <section class="card">
+      <h2>Latest events</h2>
+      <div id="events"><div class="muted">Nothing yet</div></div>
+    </section>
+  </aside>
+
+  <footer>
+    <span><i class="dot motion"></i> motion sensor</span>
+    <span><i class="dot motion on"></i> motion now</span>
+    <span><i class="dot temp"></i> temperature sensor</span>
+    <span><i class="dot door"></i> door closed</span>
+    <span><i class="dot door open"></i> door open</span>
+    <span><i class="dot person"></i> resident</span>
+    <span class="muted">drag to rotate, scroll to zoom, hover a sensor for details</span>
+  </footer>
+
+  <div id="tooltip" class="hidden"></div>
+  <div id="problem" class="hidden"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
