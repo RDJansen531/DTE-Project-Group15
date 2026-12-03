@@ -23,13 +23,12 @@ import random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import default_paths, read_events, start_model  # noqa: E402
+from common import default_paths, read_events, start_model
 
 DOOR_ALIAS = {"CLOSED": "CLOSE"}
 
 
 def parse_raw(path, sensors):
-    """sensor -> sorted list of (timestamp, raw token). Duplicate rows collapse when sorted."""
     readings = defaultdict(list)
     for line in Path(path).open(encoding="utf-8", errors="replace"):
         fields = line.split()
@@ -42,7 +41,7 @@ def parse_raw(path, sensors):
 
 
 def clean(kind, token):
-    """The value a correct pipeline would keep for this raw token, or None if unreadable."""
+    #The value a correct pipeline would keep for this raw token, or None if unreadable.
     if kind == "motion":
         return token if token in ("ON", "OFF") else None
     if kind == "door":
@@ -98,7 +97,7 @@ def check(data, split, home, samples, seed):
             elif clean(kind, token) is not None and token not in DOOR_ALIAS:
                 outcome = "match"
             else:
-                outcome = "cleaning"      # unreadable last token, or the CLOSED spelling
+                outcome = "cleaning"
             if outcome == "mismatch" and len(examples) < 10:
                 examples.append({"moment": moment.isoformat(), "sensor": sensor,
                                  "raw": token, "expected": wanted, "twin": have})
