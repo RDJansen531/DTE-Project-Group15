@@ -11,8 +11,6 @@ services:
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
     ports:
-      # Only the WebSocket port is published, for the browser. The Python services reach the
-      # broker on the internal network, so a Mosquitto already running on the host does not clash.
       - "9001:9001"
 
   setup:                           # prepares the data and trains the model, once
