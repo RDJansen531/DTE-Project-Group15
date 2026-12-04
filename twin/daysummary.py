@@ -1,8 +1,4 @@
 """How the resident spent the last 24 hours of dataset time.
-
-The ML layer reports the current activity (or "Away") after every reading and
-clock tick. This keeps those reports as time segments and sums them over a
-rolling 24-hour window.
 """
 
 from collections import deque

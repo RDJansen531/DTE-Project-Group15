@@ -1,9 +1,4 @@
 """Representation model of the Aruba home: rooms, sensors, doors and one resident.
-
-The model holds no MQTT code. Feed it sensor events with ``apply`` and let time
-pass with ``tick``. Read the current state with ``snapshot``. Every change that
-matters to a user is also returned as a transition (room entered, door opened,
-resident left home, and so on).
 """
 
 from collections import deque
@@ -54,7 +49,6 @@ class HomeModel:
         self.motion_on = set()        # motion sensors whose last valid reading is ON
         self.recent_states = deque()  # (time, resident state) before recent motion readings
         self.fault = {"active": False, "since": None, "last": None, "peak": 0}
-        # Filled in by the machine-learning step.
         self.activity = None
         self.alerts = []
         self.drift = None

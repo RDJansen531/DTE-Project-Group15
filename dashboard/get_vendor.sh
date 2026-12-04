@@ -1,6 +1,4 @@
-#!/bin/sh
-# Download the two browser libraries the dashboard needs (pinned versions, MIT licensed).
-# Run once from anywhere: sh dashboard/get_vendor.sh
+
 set -e
 cd "$(dirname "$0")/vendor"
 THREE=0.160.0

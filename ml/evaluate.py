@@ -1,7 +1,4 @@
 """Evaluate the complete twin (home model + activity model + alerts + drift) on one split.
-
-Run: python ml/evaluate.py --split replay
-No broker is needed. The annotations are used only to score the predictions.
 """
 
 import argparse
@@ -18,7 +15,7 @@ from common import Labels, TICK, default_paths, read_events, run_split, start_mo
 from features import CLASSES  # noqa: E402
 from intelligence import Intelligence  # noqa: E402
 
-HOLD_CAP = 6 * 3600.0     # a prediction is not counted as "held" for longer than this
+HOLD_CAP = 6 * 3600.0   
 
 
 def scores(confusion, labels):
@@ -52,8 +49,8 @@ def evaluate(data, split, home, models, adaptive=True, batch=None):
     intelligence = Intelligence(home, models, adaptive=adaptive)
     labels = Labels(Path(data) / split / "annotations.jsonl")
     stamps, probabilities = batch or batch_predictions(data, split, home, models)
-    predicted, confidence = [], []     # filled in pass 2, after the twin's own smoothing
-    limit_log = []                     # the alert limits in force on each day
+    predicted, confidence = [], []    
+    limit_log = []                
 
     # Pass 2: run the twin exactly as it runs live, feeding it those predictions.
     directory = Path(data) / split
@@ -99,7 +96,7 @@ def evaluate(data, split, home, models, adaptive=True, batch=None):
         account(transitions + intelligence.on_tick(model, model.now), max(0.0, seconds))
     assert index == len(stamps), "live and batch paths disagree on the number of predictions"
 
-    # Score against the annotations: per reading, and weighted by how long each prediction stood.
+
     by_event, by_time = Counter(), Counter()
     sure_total = sure_correct = guess_total = guess_correct = 0
     for i, stamp in enumerate(stamps):

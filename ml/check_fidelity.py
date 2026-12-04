@@ -1,9 +1,4 @@
-"""Does the twin's state match the real recording? Run: python ml/check_fidelity.py
-
-The twin's sensor, door and temperature state is compared with the original,
-uncleaned CASAS file (data/aruba/raw/aruba.txt) at random moments of a split.
-The raw file is parsed here independently of the preparation script, so this
-checks the whole chain: raw file -> preparation -> replay order -> home model.
+"""Does the twin's state match the real recording:
 
 At each moment, the expected value of every sensor is its last reading in the
 raw file before that moment. Differences are classified:
@@ -41,7 +36,6 @@ def parse_raw(path, sensors):
 
 
 def clean(kind, token):
-    #The value a correct pipeline would keep for this raw token, or None if unreadable.
     if kind == "motion":
         return token if token in ("ON", "OFF") else None
     if kind == "door":
@@ -55,7 +49,6 @@ def clean(kind, token):
 
 
 def expected(readings, times, kind, moment):
-    """(last raw token before moment, last readable value before moment)."""
     index = bisect.bisect_left(times, moment) - 1
     if index < 0:
         return None, None

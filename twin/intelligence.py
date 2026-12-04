@@ -1,14 +1,4 @@
 """The machine-learning layer of the twin: activity recognition, alerts and drift.
-
-It adds knowledge to the home model after every reading and every clock tick:
-``model.activity``, ``model.alerts``, ``model.drift``, ``model.activity_24h`` and
-``model.alert_limits``. The same class runs in the live twin and in the offline
-evaluation.
-
-With ``adaptive=True`` (the default) the alert limits are re-learned at the start
-of every dataset day from the previous ``ADAPT_WINDOW_DAYS`` days, so they follow
-gradual changes in the resident's routine (drift). Observations that broke the
-limits in force are not learned from.
 """
 
 import copy
@@ -27,7 +17,7 @@ from features import FeatureTracker, smooth
 
 class Intelligence:
     def __init__(self, home, models_dir, adaptive=True):
-        import joblib   # imported here so the twin can still start without scikit-learn
+        import joblib   
         models_dir = Path(models_dir)
         bundle = joblib.load(models_dir / "activity_model.joblib")
         self.classifier, self.classes = bundle["model"], list(bundle["classes"])
@@ -74,7 +64,6 @@ class Intelligence:
             return None
         if model.fault["active"] and event["sensor_type"] == "motion":
             if not self.fault_handled:
-                # The predictions just before detection came from the fault: go back to the one before.
                 since = model.fault["since"] - timedelta(seconds=5)
                 before = [activity for moment, activity in self.recent_activity if moment < since]
                 if before:

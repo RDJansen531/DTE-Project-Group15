@@ -56,12 +56,6 @@ def start_model(home, directory):
 
 
 def run_split(data, split, home, on_tick=None, on_event=None):
-    """Replay a split through the home model without a broker.
-
-    Yields (timestamp, feature vector) at every motion ON. ``on_tick(model, now, transitions)``
-    is called every 30 s of dataset time and ``on_event(model, event, transitions)`` after
-    every reading, so alert code can follow along.
-    """
     directory = Path(data) / split
     model = start_model(home, directory)
     tracker = FeatureTracker(home)

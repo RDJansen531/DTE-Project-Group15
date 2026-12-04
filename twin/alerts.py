@@ -1,14 +1,4 @@
 """Alerts for caregivers and operators, with limits learned from observed behaviour.
-
-``AlertLearner`` watches the home model and keeps daily summaries of what is
-normal for this resident and this home. ``thresholds()`` turns any range of days
-into alert limits, so the limits can be learned once from the training months
-(static) or re-learned every day from the most recent weeks (adaptive, which
-handles drift). Observations that broke the limits in force at the time are not
-learned from, so a problem is not absorbed into "normal". No alert uses activity
-labels.
-
-``AlertEngine`` compares the live state with the limits.
 """
 
 from collections import Counter, defaultdict, deque
@@ -16,7 +6,7 @@ from datetime import datetime, timedelta
 
 HOUR = 3600.0
 SLEEP_ROOMS = ("bedroom", "ensuite")
-# Design choices (not fitted to data): how far beyond "normal" something must be.
+# Design choices (not fitted to data)
 INACTIVITY_MARGIN = 1.5        # times the longest silence seen for that room and part of day
 INACTIVITY_FLOOR = 30 * 60.0   # never alert before 30 minutes
 DOOR_MARGIN = 3.0              # times the 99th percentile of that door's open durations

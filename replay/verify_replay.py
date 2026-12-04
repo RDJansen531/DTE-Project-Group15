@@ -1,8 +1,4 @@
-"""Subscribe to the replay and check it against the Step 2 requirements.
 
-Start this before replay.py. It stops by itself when the replay reports that it
-finished, then prints PASS or FAIL for each check.
-"""
 
 import argparse
 from collections import Counter
@@ -43,7 +39,6 @@ def check(messages, status, prefix, tolerance_ms):
 
     speed = (status or {}).get("speed")
     if speed and status.get("dataset_start"):
-        # Anchor on the first arrival, then compare every later arrival with the formula.
         t_zero = datetime.fromisoformat(status["dataset_start"])
         expected = [(stamp - t_zero).total_seconds() / speed for stamp in stamps]
         offset = messages[0][0] - expected[0]
@@ -80,7 +75,6 @@ def main():
         payload = json.loads(message.payload)
         if message.topic == STATUS_TOPIC:
             if payload.get("state") == "running":
-                # A new run begins: forget anything left from an earlier one.
                 messages.clear()
                 status.clear()
                 status.update(payload)
@@ -105,7 +99,7 @@ def main():
     print("Listening. Now start replay.py in another terminal.", flush=True)
     try:
         done.wait(args.timeout)
-        time.sleep(0.5)  # let the last in-flight readings arrive
+        time.sleep(0.5) 
     except KeyboardInterrupt:
         pass
     client.loop_stop()

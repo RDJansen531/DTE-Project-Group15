@@ -5,8 +5,7 @@
     "width": 433,
     "height": 358,
     "source": "https://zenodo.org/records/15708568",
-    "note": "x and y are pixel positions on the floorplan image, read from it by hand (about 5 px accuracy).",
-    "areas_note": "Each room's areas are rectangles [x1, y1, x2, y2] in floorplan pixels, traced approximately by hand. They are used only to draw the rooms."
+    "note": "x and y are pixel positions on the floorplan image, read from it by hand (about 5 px accuracy)."
   },
   "rooms": {
     "kitchen": {

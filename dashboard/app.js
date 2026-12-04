@@ -1,11 +1,9 @@
 // Live 3D view of the Aruba digital twin.
-// The page holds no logic about the home: it draws whatever the twin publishes
-// on aruba/twin/state and lists what arrives on aruba/twin/events.
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const SCALE = 0.1;                 // floor-plan pixels to scene units
+const SCALE = 0.1;                
 const WALL_HEIGHT = 2.6;
 const ROOM_COLORS = {
   kitchen: 0xe6780a, dining: 0xa05ac8, living: 0x1f9d55, bedroom: 0x2f7ad9,
@@ -20,7 +18,7 @@ function showProblem(html) {
   $('problem').classList.remove('hidden');
 }
 
-// ---------------------------------------------------------------- scene setup
+// scene setup
 
 const container = $('scene');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -51,13 +49,13 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-// ------------------------------------------------------------- home geometry
+// home geometry
 
 let home = null;
 let plan = { width: 433, height: 358 };
-const sensorObjects = {};      // sensor id -> { mesh, kind, halo, flashUntil }
-const roomObjects = {};        // room id -> { slabs: [...], label, center }
-const doorObjects = {};        // door sensor id -> mesh
+const sensorObjects = {};      // sensor id 
+const roomObjects = {};        // room id 
+const doorObjects = {};        // door sensor id 
 let resident = null;
 let residentTarget = null;
 
@@ -106,7 +104,7 @@ function buildHome() {
   floor.rotation.x = -Math.PI / 2;
   scene.add(floor);
 
-  // Rooms: a coloured slab that lights up when occupied, and wall outlines.
+  // Rooms
   for (const [roomId, room] of Object.entries(home.rooms)) {
     const color = ROOM_COLORS[roomId] || 0x888888;
     const slabs = [];
@@ -166,7 +164,7 @@ function buildHome() {
     sensorObjects[sensorId].mesh.userData.sensorId = sensorId;
   }
 
-  // The resident: a simple figure with a ring on the floor.
+  // The resident
   resident = new THREE.Group();
   const material = new THREE.MeshStandardMaterial({ color: COLORS.resident, emissive: 0x0b4f49, roughness: 0.35 });
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.55, 1.5, 20), material);
@@ -222,7 +220,7 @@ const ALERT_NAMES = {
 };
 const SENSOR_ALERTS = new Set(['sensor_fault', 'sensor_invalid_reading', 'sensor_stuck_on', 'sensor_silent']);
 
-// ------------------------------------------------------------ state updates
+// state updates
 
 let latest = null;
 
@@ -383,7 +381,7 @@ function applyState(state) {
       ? `Alert limits re-learned daily from the last ${limits.days} days (updated ${limits.updated}). Night hours: ${(limits.night_hours || []).map((h) => String(h).padStart(2, '0') + ':00').join(', ')}.`
       : 'Alert limits learned once from the training months.';
 
-  // Last 24 hours card: how the resident's time was split, as reported by the twin.
+  // Last 24 hours card
   const day = state.activity_24h;
   if (day && Object.keys(day.hours).length) {
     const covered = day.covered_hours >= day.window_hours - 0.01
@@ -406,7 +404,7 @@ function applyState(state) {
   }
 }
 
-// ------------------------------------------------------------------- events
+//  events
 
 const eventLog = [];
 
@@ -437,7 +435,7 @@ function addEvent(event) {
   }));
 }
 
-// ----------------------------------------------------------- replay buttons
+// replay buttons
 
 let replayState = null;
 
@@ -453,7 +451,7 @@ function showReplayState(status) {
   $('restart').disabled = !(replayState === 'running' || replayState === 'paused' || replayState === 'finished');
 }
 
-// --------------------------------------------------------------------- MQTT
+//  MQTT
 
 function connect() {
   if (typeof mqtt === 'undefined') {
@@ -486,7 +484,7 @@ function connect() {
   });
 }
 
-// ------------------------------------------------------------------ tooltip
+// tooltip
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -513,7 +511,7 @@ renderer.domElement.addEventListener('pointermove', (event) => {
   tooltip.classList.remove('hidden');
 });
 
-// ---------------------------------------------------------------- animation
+//  animation
 
 const timer = new THREE.Clock();
 function animate() {
@@ -538,7 +536,7 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-// -------------------------------------------------------------------- start
+//  start
 
 async function start() {
   try {

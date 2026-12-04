@@ -1,8 +1,4 @@
-"""Train the activity model and learn the alert limits. Run: python ml/train.py
-
-Fits on the train split (Nov to Mar) and uses the validation split (Apr) to pick
-the model and the confidence threshold. The replay split is never read here.
-Writes everything the twin needs into models/.
+"""Train the activity model and learn the alert limits.
 """
 
 import argparse
@@ -27,8 +23,8 @@ from drift import baseline_from  # noqa: E402
 from features import CLASSES, FeatureTracker, smooth_sequence  # noqa: E402
 
 SEED = 0
-SMOOTHING_OPTIONS = (0, 15, 30, 60, 120)   # seconds; 0 means no smoothing
-TARGET_ACCURACY = 0.95       # predictions at or above the confidence threshold should be this accurate
+SMOOTHING_OPTIONS = (0, 15, 30, 60, 120)   # seconds
+TARGET_ACCURACY = 0.95      
 
 
 def candidates():
@@ -103,7 +99,6 @@ def main():
 
     def on_event(model, event, transitions):
         engine.observe(model, event)
-        # The learner keeps going through April, so the adaptive twin starts with recent history.
         learner.observe(model, event, limits)
         watch(model, model.now)
 
@@ -132,7 +127,6 @@ def main():
 
     print(f"4/5 Selected {best}. Choosing smoothing, the confidence threshold and the drift baseline ...",
           flush=True)
-    # Smoothing runs over every motion reading in time order, labelled or not, as it does live.
     raw = model.predict_proba(x_val_all)
     smoothing = {}
     for tau in SMOOTHING_OPTIONS:

@@ -1,8 +1,4 @@
 """Drift monitoring: is the activity model still seeing what it saw when it was tuned?
-
-Each dataset day is summarised by the model's mean confidence, the share of
-low-confidence predictions and the mix of predicted activities. The last seven
-days are compared with a baseline measured on the validation month.
 """
 
 from collections import Counter, deque

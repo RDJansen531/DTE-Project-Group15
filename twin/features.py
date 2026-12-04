@@ -1,8 +1,4 @@
 """Features for activity recognition, computed the same way in training and live.
-
-A feature vector is produced at every motion ``ON`` reading. It only uses
-readings at or before that moment, plus the home model's current view of the
-resident (room and time in that room).
 """
 
 from collections import deque
@@ -12,9 +8,6 @@ import math
 WINDOW = timedelta(minutes=5)
 GAP_CAP = 6 * 3600.0      # seconds; longer silences all look the same to the model
 
-# Annotated activity -> class predicted by the model. Activities not listed are
-# not predicted: Respirate and Housekeeping are too rare, and Enter_Home and
-# Leave_Home are handled by the home model's presence logic.
 ACTIVITY_CLASS = {
     "Sleeping": "Sleep",
     "Bed_to_Toilet": "Toilet",

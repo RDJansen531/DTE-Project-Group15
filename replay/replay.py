@@ -1,8 +1,4 @@
 """Replay prepared Aruba sensor events to an MQTT broker at a configurable speed.
-
-Every physical sensor publishes to its own topic (``aruba/sensors/<sensor_id>``)
-and every reading is its own message. A reading with dataset timestamp ``T`` is
-published at wall-clock time ``t0 + (T - T0) / speed``.
 """
 
 import argparse
@@ -26,7 +22,6 @@ TWIN_STATUS_TOPIC = "aruba/twin/status"
 
 
 def read_events(path, start, end):
-    """Yield (timestamp, event) for start <= timestamp < end, in file order."""
     with gzip.open(path, "rt", encoding="utf-8") as stream:
         for line in stream:
             event = json.loads(line)
@@ -39,17 +34,11 @@ def read_events(path, start, end):
 
 
 def schedule(events, t_zero, speed, wall_zero):
-    """Yield (deadline, event). Deadlines are absolute, so errors never accumulate."""
     for timestamp, event in events:
         yield wall_zero + (timestamp - t_zero).total_seconds() / speed, event
 
 
 class Control:
-    """Pause, resume and restart requests, from the dashboard or a test.
-
-    Time spent paused is added to every later deadline, so the cadence after a
-    pause is exactly the cadence before it.
-    """
 
     def __init__(self, clock=time.monotonic):
         self.clock = clock
@@ -59,7 +48,6 @@ class Control:
         self.restart = False
 
     def command(self, name):
-        """Apply a command. Returns the new replay state, or None if nothing changed."""
         with self.lock:
             if name == "pause" and self.paused_at is None:
                 self.paused_at = self.clock()
@@ -89,11 +77,6 @@ class Control:
 
 def run(events, publish, t_zero, speed, clock=time.monotonic, sleep=time.sleep,
         report_every=5.0, stop=lambda: False, control=None):
-    """Publish each event at its deadline. Returns counts and lateness statistics.
-
-    With a ``control``, publishing halts while paused and ``stop`` is also true
-    once a restart is requested.
-    """
     wall_zero = clock()
     lateness, by_type, topics = [], Counter(), set()
     next_report, last_timestamp = wall_zero + report_every, None
@@ -160,7 +143,6 @@ def connect(host, port, client_id):
 
 
 def wait_for_twin(client, timeout):
-    """Block until the twin announces it is listening, so it misses no reading."""
     import threading
     ready = threading.Event()
 

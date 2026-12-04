@@ -1,4 +1,4 @@
-# The dashboard: static files served by nginx. Build context is the repository root.
+
 FROM nginx:alpine
 COPY dashboard /usr/share/nginx/html/dashboard
 COPY config/home.json /usr/share/nginx/html/config/home.json

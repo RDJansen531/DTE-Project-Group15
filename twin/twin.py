@@ -1,11 +1,4 @@
 """The digital twin service: keeps the home model in step with the sensor streams.
-
-It subscribes to every sensor topic, updates the model and publishes
-  aruba/twin/state    the complete current state (retained)
-  aruba/twin/events   one message per transition (room entered, door opened, ...)
-
-Start it before replay.py. It sets up the initial situation by itself when a
-replay announces its start time.
 """
 
 import argparse
@@ -29,11 +22,7 @@ TWIN_STATUS_TOPIC = "aruba/twin/status"
 
 
 def build_initial_model(home, data, split, start, on_event=None):
-    """Initial situation at dataset time ``start``.
 
-    Load the snapshot taken at the split start, then apply the recorded readings
-    between the split start and ``start`` so every sensor, door and room is current.
-    """
     model = HomeModel(home)
     directory = data / split
     model.load_initial_state(json.loads((directory / "initial_state.json").read_text(encoding="utf-8")))
@@ -57,7 +46,7 @@ def build_initial_model(home, data, split, start, on_event=None):
 class Twin:
     def __init__(self, home, data, publish, clock=time.monotonic, log=print, intelligence=None):
         self.home, self.data, self.publish, self.clock, self.log = home, data, publish, clock, log
-        self.intelligence = intelligence      # activity recognition, alerts and drift (Step 4)
+        self.intelligence = intelligence      # activity recognition, alerts and drift
         self.lock = threading.Lock()
         self.model = HomeModel(home)
         self.speed, self.end = None, None
