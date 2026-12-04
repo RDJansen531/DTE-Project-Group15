@@ -100,11 +100,9 @@ function buildHome() {
   const width = plan.width * SCALE;
   const depth = plan.height * SCALE;
 
-  // The CASAS floor plan as the floor.
-  const texture = new THREE.TextureLoader().load('../' + home.floorplan.image);
-  texture.colorSpace = THREE.SRGBColorSpace;
+  // A plain dark floor; the room outlines come from the floor plan.
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(width, depth),
-                               new THREE.MeshBasicMaterial({ map: texture, color: 0xc4ccd2 }));
+                               new THREE.MeshBasicMaterial({ color: 0x000000 }));
   floor.rotation.x = -Math.PI / 2;
   scene.add(floor);
 
